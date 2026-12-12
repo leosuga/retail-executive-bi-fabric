@@ -1,0 +1,39 @@
+relationship rel_sales_date
+	fromColumn: fct_sales_omnicanal.order_date
+	toColumn: dim_date_retail.date_key
+
+relationship rel_sales_store
+	fromColumn: fct_sales_omnicanal.store_id
+	toColumn: dim_store.store_id
+
+relationship rel_sales_product_scd2
+	fromColumn: fct_sales_omnicanal.product_version_sk
+	toColumn: dim_product_scd2.product_version_sk
+
+relationship rel_sales_customer_rfm
+	fromColumn: fct_sales_omnicanal.customer_id
+	toColumn: dim_customer_rfm.customer_id
+
+relationship rel_inventory_date
+	fromColumn: fct_inventory_daily.snapshot_date
+	toColumn: dim_date_retail.date_key
+
+relationship rel_inventory_store
+	fromColumn: fct_inventory_daily.store_id
+	toColumn: dim_store.store_id
+
+relationship rel_sell_in_date
+	fromColumn: fct_sell_in_purchases.delivery_date
+	toColumn: dim_date_retail.date_key
+
+relationship rel_sell_in_supplier
+	fromColumn: fct_sell_in_purchases.supplier_id
+	toColumn: dim_supplier.supplier_id
+
+relationship rel_sell_in_store
+	fromColumn: fct_sell_in_purchases.destination_store_id
+	toColumn: dim_store.store_id
+
+relationship rel_sell_in_product_scd2
+	fromColumn: fct_sell_in_purchases.product_version_sk
+	toColumn: dim_product_scd2.product_version_sk

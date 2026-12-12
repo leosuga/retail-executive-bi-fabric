@@ -1,0 +1,4 @@
+role RegionalManagerRLS
+	modelPermission: read
+
+	tablePermission dim_store = dim_store[region] == USERPRINCIPALNAME()

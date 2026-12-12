@@ -1,0 +1,22 @@
+# Environment & Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Generated Demo & Local Artifacts (keep demo/ HTML optional or clean via Makefile)
+demo/*.html
+
+# Power BI Local User Cache
+powerbi/**/.pbi/localSettings.json
+powerbi/**/SecurityBindings.bin
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

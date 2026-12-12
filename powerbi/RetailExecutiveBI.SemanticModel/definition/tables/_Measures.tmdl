@@ -1,0 +1,151 @@
+table _Measures
+	lineageTag: 8a4f2d10-0001-4c11-9a10-000000000001
+
+	measure 'Gross Captured Revenue' = SUM(fct_sales_omnicanal[gross_captured_revenue_brl])
+		formatString: "R$" #,0.00
+		displayFolder: 01. Revenue & P&L
+
+	measure 'Cancellations & Returns' = SUM(fct_sales_omnicanal[canceled_returned_gross_brl])
+		formatString: "R$" #,0.00
+		displayFolder: 01. Revenue & P&L
+
+	measure 'Net Invoiced Revenue' = SUM(fct_sales_omnicanal[net_invoiced_revenue_brl])
+		formatString: "R$" #,0.00
+		displayFolder: 01. Revenue & P&L
+
+	measure 'Historical COGS (SCD2)' = SUM(fct_sales_omnicanal[historical_cogs_brl])
+		formatString: "R$" #,0.00
+		displayFolder: 02. Margin & PVM Bridge
+
+	measure 'Historical Gross Margin' = SUM(fct_sales_omnicanal[historical_gross_margin_brl])
+		formatString: "R$" #,0.00
+		displayFolder: 02. Margin & PVM Bridge
+
+	measure 'Historical Gross Margin %' =
+			DIVIDE([Historical Gross Margin], [Net Invoiced Revenue], 0)
+		formatString: 0.0%
+		displayFolder: 02. Margin & PVM Bridge
+
+	measure 'SCD2 vs SCD1 Distortion Avoided' =
+			SUM(fct_sales_omnicanal[historical_gross_margin_brl])
+			- SUM(fct_sales_omnicanal[naive_scd1_margin_brl])
+		formatString: "R$" #,0.00
+		displayFolder: 02. Margin & PVM Bridge
+
+	measure 'Units Sold' =
+			CALCULATE(
+				SUM(fct_sales_omnicanal[quantity]),
+				fct_sales_omnicanal[is_financially_recognized] = 1
+			)
+		formatString: #,0
+		displayFolder: 02. Margin & PVM Bridge
+
+	measure 'Avg Realized Unit Price' = DIVIDE([Net Invoiced Revenue], [Units Sold], 0)
+		formatString: "R$" #,0.00
+		displayFolder: 02. Margin & PVM Bridge
+
+	measure 'Avg Unit Cost (SCD2)' = DIVIDE([Historical COGS (SCD2)], [Units Sold], 0)
+		formatString: "R$" #,0.00
+		displayFolder: 02. Margin & PVM Bridge
+
+	measure 'Latest Snapshot Date' = MAX(fct_inventory_daily[snapshot_date])
+		formatString: yyyy-mm-dd
+		displayFolder: 03. Inventory & GMROI
+
+	measure 'Inventory Value at Cost' =
+			VAR _Latest = [Latest Snapshot Date]
+			RETURN
+			CALCULATE(
+				SUM(fct_inventory_daily[stock_value_at_cost_brl]),
+				fct_inventory_daily[snapshot_date] = _Latest
+			)
+		formatString: "R$" #,0.00
+		displayFolder: 03. Inventory & GMROI
+
+	measure 'GMROI (Annualized)' =
+			VAR _Days = DISTINCTCOUNT(fct_sales_omnicanal[order_date])
+			VAR _AnnMargin = [Historical Gross Margin] * DIVIDE(365, _Days, 1)
+			VAR _AvgInv = AVERAGEX(VALUES(fct_inventory_daily[snapshot_date]), CALCULATE(SUM(fct_inventory_daily[stock_value_at_cost_brl])))
+			RETURN
+			DIVIDE(_AnnMargin, _AvgInv, 0)
+		formatString: 0.00"x"
+		displayFolder: 03. Inventory & GMROI
+
+	measure 'Curve A Stockout 7d Risk' =
+			VAR _Latest = [Latest Snapshot Date]
+			RETURN
+			CALCULATE(
+				SUM(fct_inventory_daily[estimated_7d_lost_revenue_brl]),
+				fct_inventory_daily[snapshot_date] = _Latest
+			)
+		formatString: "R$" #,0.00
+		displayFolder: 03. Inventory & GMROI
+
+	measure 'Curve C Overstock Capital' =
+			VAR _Latest = [Latest Snapshot Date]
+			RETURN
+			CALCULATE(
+				SUM(fct_inventory_daily[stock_value_at_cost_brl]),
+				fct_inventory_daily[snapshot_date] = _Latest,
+				fct_inventory_daily[overstock_flag] = 1
+			)
+		formatString: "R$" #,0.00
+		displayFolder: 03. Inventory & GMROI
+
+	measure 'Phantom Inventory Events' =
+			VAR _Latest = [Latest Snapshot Date]
+			RETURN
+			CALCULATE(
+				SUM(fct_inventory_daily[phantom_inventory_flag]),
+				fct_inventory_daily[snapshot_date] = _Latest
+			)
+		formatString: #,0
+		displayFolder: 03. Inventory & GMROI
+
+	measure 'Avg Days of Supply (PME)' =
+			VAR _Latest = [Latest Snapshot Date]
+			RETURN
+			CALCULATE(
+				AVERAGE(fct_inventory_daily[days_of_supply]),
+				fct_inventory_daily[snapshot_date] = _Latest
+			)
+		formatString: 0.0" d"
+		displayFolder: 03. Inventory & GMROI
+
+	measure 'Sell-In Received Value' = SUM(fct_sell_in_purchases[received_amount_brl])
+		formatString: "R$" #,0.00
+		displayFolder: 04. Supply Chain OTIF
+
+	measure 'Supplier Shortage Value' = SUM(fct_sell_in_purchases[shortage_amount_brl])
+		formatString: "R$" #,0.00
+		displayFolder: 04. Supply Chain OTIF
+
+	measure 'Supplier OTIF Rate %' = AVERAGE(fct_sell_in_purchases[otif_flag])
+		formatString: 0.0%
+		displayFolder: 04. Supply Chain OTIF
+
+	measure 'Supplier Avg Fill Rate %' = AVERAGE(fct_sell_in_purchases[fill_rate_pct])
+		formatString: 0.0%
+		displayFolder: 04. Supply Chain OTIF
+
+	measure 'Avg Supplier Payment Terms (PMP)' = AVERAGE(dim_supplier[payment_terms_days])
+		formatString: 0.0" d"
+		displayFolder: 04. Supply Chain OTIF
+
+	measure 'Same-Store Net Revenue (SSS)' =
+			CALCULATE(
+				[Net Invoiced Revenue],
+				dim_store[same_store_eligible] = 1
+			)
+		formatString: "R$" #,0.00
+		displayFolder: 05. Same-Store Sales
+
+	measure 'Same-Store Share %' =
+			DIVIDE([Same-Store Net Revenue (SSS)], [Net Invoiced Revenue], 0)
+		formatString: 0.0%
+		displayFolder: 05. Same-Store Sales
+
+	column DummyCol
+		dataType: int64
+		isHidden
+		sourceColumn: DummyCol

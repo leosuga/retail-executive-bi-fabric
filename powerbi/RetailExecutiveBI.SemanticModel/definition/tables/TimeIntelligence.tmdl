@@ -1,0 +1,44 @@
+table TimeIntelligence
+	lineageTag: 8a4f2d10-0002-4c11-9a10-000000000002
+
+	calculationGroup
+		precedence: 1
+
+		calculationItem Current = SELECTEDMEASURE()
+
+		calculationItem MoM =
+				CALCULATE(
+					SELECTEDMEASURE(),
+					DATEADD(dim_date_retail[date_key], -1, MONTH)
+				)
+
+		calculationItem 'MoM %' =
+				VAR _Curr = SELECTEDMEASURE()
+				VAR _Prev =
+					CALCULATE(
+						SELECTEDMEASURE(),
+						DATEADD(dim_date_retail[date_key], -1, MONTH)
+					)
+				RETURN
+				DIVIDE(_Curr - _Prev, _Prev, BLANK())
+
+		calculationItem QTD =
+				CALCULATE(
+					SELECTEDMEASURE(),
+					DATESQTD(dim_date_retail[date_key])
+				)
+
+		calculationItem 'SCD2 Integrity Delta' =
+				IF(
+					ISSELECTEDMEASURE([Historical Gross Margin]),
+					[SCD2 vs SCD1 Distortion Avoided],
+					SELECTEDMEASURE()
+				)
+
+	column TimeCalculation
+		dataType: string
+		sortByColumn: Ordinal
+
+	column Ordinal
+		dataType: int64
+		isHidden

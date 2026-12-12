@@ -1,0 +1,23 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["dim_store","dim_supplier","dim_product_scd2","dim_customer_rfm","dim_date_retail","fct_sales_omnicanal","fct_inventory_daily","fct_sell_in_purchases","_Measures","TimeIntelligence"]
+
+ref table dim_store
+ref table dim_supplier
+ref table dim_product_scd2
+ref table dim_customer_rfm
+ref table dim_date_retail
+ref table fct_sales_omnicanal
+ref table fct_inventory_daily
+ref table fct_sell_in_purchases
+ref table _Measures
+ref table TimeIntelligence
+
+ref role RegionalManagerRLS
