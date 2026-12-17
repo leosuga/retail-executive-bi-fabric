@@ -1,6 +1,8 @@
 # Executive Retail Intelligence & Microsoft Fabric Lakehouse (PT-BR)
 
 > **English Version:** [Read the English README (`README.md`)](README.md)
+>
+> **Demo Interativa Ao Vivo (1 clique):** [Abrir War Room Executivo, Ponte PVM & Torre de Controle ↗](https://lsanalytics.ia.br/demos/retail-executive-bi/) · [Case completo](https://lsanalytics.ia.br/cases/01-executive-retail-intelligence)
 
 Camada executiva de **BI, Modelagem Semântica e Microsoft Fabric Lakehouse** construída diretamente sobre os dados Gold do [**`retail-modern-data-platform` (P0.1)**](https://github.com/leosuga/retail-modern-data-platform). Projetada para responder às três perguntas que definem o lucro no varejo em menos de 30 segundos:
 1. **Onde estamos perdendo margem?** (Cascata aditiva **Price-Volume-Mix** em 4 fatores — Volume, Preço, Inflação de CMV via SCD2 e Mix — com resíduo `R$ 0,00`).

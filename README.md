@@ -5,6 +5,8 @@
 [![Microsoft Fabric + Power BI PBIP](https://img.shields.io/badge/Stack-Microsoft_Fabric_%7C_PySpark_Delta_%7C_Power_BI_TMDL-15803D)](powerbi/)
 
 > **Português (BR):** [Leia a versão em Português (`README.pt-br.md`)](README.pt-br.md)
+>
+> **Live Interactive Demo (1-Click, No Setup):** [Open Executive War Room, PVM Bridge & Control Tower ↗](https://lsanalytics.ia.br/demos/retail-executive-bi/) · [Full Case Study](https://lsanalytics.ia.br/cases/01-executive-retail-intelligence)
 
 The executive BI, semantic modeling, and Lakehouse serving layer built directly on top of [**`retail-modern-data-platform` (P0.1)**](https://github.com/leosuga/retail-modern-data-platform). Designed to answer the three questions that drive retail profitability in under 30 seconds:
 1. **Where are we losing margin?** (Exact 4-factor additive **Price-Volume-Mix** waterfall isolating Volume, Price, Supplier CMV Inflation via SCD2, and Category Mix with `R$ 0.00` residual).
